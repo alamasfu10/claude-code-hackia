@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import { Eyebrow } from "./Eyebrow";
+import { supabase } from "@/lib/supabaseClient";
 
 type Field = "nombre" | "email" | "perfil" | "nivel" | "equipo";
 type Values = Record<Field, string>;
@@ -53,6 +54,8 @@ export function InscripcionForm() {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -64,15 +67,35 @@ export function InscripcionForm() {
       delete next[name as Field];
       return next;
     });
+    setSubmitError(null);
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     const found = validate(values);
     if (Object.keys(found).length) {
       setErrors(found);
       const first = ORDER.find((k) => found[k]);
       if (first) document.getElementById("f-" + first)?.focus();
+      return;
+    }
+
+    setSubmitting(true);
+    setSubmitError(null);
+    const { error } = await supabase.from("inscripciones").insert({
+      nombre: values.nombre.trim(),
+      email: values.email.trim(),
+      perfil: values.perfil,
+      nivel: values.nivel,
+      equipo: values.equipo,
+    });
+    setSubmitting(false);
+
+    if (error) {
+      setSubmitError(
+        "No hemos podido guardar tu inscripción. Inténtalo de nuevo en unos segundos."
+      );
       return;
     }
     setSubmitted(true);
@@ -82,6 +105,7 @@ export function InscripcionForm() {
     setValues(EMPTY);
     setErrors({});
     setSubmitted(false);
+    setSubmitError(null);
   };
 
   return (
@@ -283,9 +307,28 @@ export function InscripcionForm() {
                 {errors.equipo && <span style={errorStyle}>{errors.equipo}</span>}
               </div>
 
-              <button type="submit" className="hk-cta hk-cta--submit">
-                Quiero participar
+              <button
+                type="submit"
+                className="hk-cta hk-cta--submit"
+                disabled={submitting}
+                aria-busy={submitting}
+                style={submitting ? { opacity: 0.7, cursor: "wait" } : undefined}
+              >
+                {submitting ? "Enviando…" : "Quiero participar"}
               </button>
+              {submitError && (
+                <p
+                  role="alert"
+                  style={{
+                    margin: 0,
+                    textAlign: "center",
+                    fontSize: ".875rem",
+                    color: "var(--status-danger)",
+                  }}
+                >
+                  {submitError}
+                </p>
+              )}
               <p
                 style={{
                   margin: 0,
