@@ -1,0 +1,24 @@
+/* EBIS spacing, radii & layout rhythm. 4px base unit. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Corner radii — EBIS favors soft-but-modest rounding */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --slide-w: 1280px; /* @kind spacing */
+  --slide-h: 720px; /* @kind spacing */
+  --content-max: 1120px; /* @kind spacing */
+  --gutter: 64px; /* @kind spacing */
+}

@@ -1,0 +1,7 @@
+/* EBIS webfonts.
+   SUBSTITUTION NOTE: EBIS slides use Arial and the wordmark is a custom
+   geometric sans. We substitute Montserrat (display / geometric, matches the
+   logo weight) and Work Sans (body) from Google Fonts as the nearest free
+   matches. JetBrains Mono is used for code / "vibe-coding" specimens.
+   Swap these for licensed brand fonts if available. */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap");

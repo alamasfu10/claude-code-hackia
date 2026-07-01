@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#01415B">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#01415B"/>
+    <circle cx="980" cy="150" r="240" fill="#6ACBB8" opacity="0.28"/>
+    <circle cx="220" cy="700" r="220" fill="#3298B3" opacity="0.24"/>
+    <text x="120" y="360" font-family="Montserrat, sans-serif" font-weight="800" font-size="150" fill="#ffffff" letter-spacing="-4">HackIA</text>
+    <text x="120" y="470" font-family="Montserrat, sans-serif" font-weight="800" font-size="70" fill="#6ACBB8" letter-spacing="1">MADRID</text>
+    <rect x="120" y="540" width="360" height="72" rx="36" fill="#3298B3"/>
+    <text x="152" y="588" font-family="Montserrat, sans-serif" font-weight="700" font-size="34" fill="#ffffff">Inscríbete gratis</text>
+  </svg>
+</template>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/ebis-design-system-dfe407b2-d543-46a6-8ea0-a37a304dfb22/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/ebis-design-system-dfe407b2-d543-46a6-8ea0-a37a304dfb22/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/ebis-design-system-dfe407b2-d543-46a6-8ea0-a37a304dfb22/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/ebis-design-system-dfe407b2-d543-46a6-8ea0-a37a304dfb22/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/ebis-design-system-dfe407b2-d543-46a6-8ea0-a37a304dfb22/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/ebis-design-system-dfe407b2-d543-46a6-8ea0-a37a304dfb22/styles.css">
+  <script src="_ds/ebis-design-system-dfe407b2-d543-46a6-8ea0-a37a304dfb22/_ds_bundle.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ebis-paper);font-family:var(--font-body);-webkit-font-smoothing:antialiased;color:var(--text-body)}
+    @keyframes hk-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+    input::placeholder{color:#9DB2BC}
+    select:invalid{color:#9DB2BC}
+  </style>
+</helmet>
+
+<div id="hk-root" style="position:relative;width:100%">
+
+  <!-- ===== STICKY CTA BAR ===== -->
+  <header style="position:sticky;top:0;z-index:50;width:100%;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border-subtle)">
+    <div style="max-width:1160px;margin:0 auto;padding:13px clamp(18px,5vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <img src="assets/logo-ebis.png" alt="EBIS" style="height:30px;width:auto;display:block">
+      <div style="display:flex;align-items:center;gap:18px">
+        <span style="display:none;font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted)" data-wide="">25 SEP · IFEMA MADRID</span>
+        <button type="button" onClick="{{ scrollToForm }}" style="font-family:var(--font-display);font-weight:700;font-size:.9rem;letter-spacing:.01em;color:#fff;background:var(--accent-primary);border:none;border-radius:999px;padding:11px 22px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .13s,background .22s" style-hover="background:var(--ebis-teal-600);transform:translateY(-1px)">Inscríbete gratis</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 1 · HERO ===== -->
+  <section id="hero" style="position:relative;background:var(--grad-navy);overflow:hidden">
+    <div aria-hidden="true" data-glow="secondary" style="position:absolute;top:-180px;right:-140px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(106,203,184,.42) 0%,rgba(106,203,184,0) 70%);filter:blur(8px);pointer-events:none"></div>
+    <div aria-hidden="true" data-glow="primary" style="position:absolute;bottom:-220px;left:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(50,152,179,.34) 0%,rgba(50,152,179,0) 70%);pointer-events:none"></div>
+    <div style="position:relative;max-width:1160px;margin:0 auto;padding:clamp(64px,10vw,120px) clamp(18px,5vw,40px) clamp(56px,8vw,96px)">
+
+      <div>
+        <x-import component-from-global-scope="EBISDesignSystem_dfe407.Eyebrow" on-dark="{{ true }}" hint-size="auto,20px">Hackathon presencial de IA · Madrid</x-import>
+      </div>
+
+      <h1 data-fs="h1" style="margin:22px 0 0;font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;line-height:1.04;color:#fff;font-size:clamp(2.5rem,6.4vw,4.6rem);max-width:16ch">Construye con IA en <span style="color:var(--ebis-mint)">24 horas</span></h1>
+
+      <p data-fs="herosub" style="margin:24px 0 0;max-width:54ch;font-size:clamp(1.05rem,2.1vw,1.3rem);line-height:1.55;color:var(--text-on-dark-muted)">El hackathon presencial donde ideas, código e inteligencia artificial se convierten en proyectos reales. Una jornada intensiva para construir, aprender y conocer a gente que comparte tu energía.</p>
+
+      <!-- date / place pills -->
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px">
+        <span data-pill="" style="display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:.95rem;color:#fff">
+          <span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:var(--ebis-mint)"></span>Viernes 25 de septiembre de 2026 · 09:00–21:00</span>
+        <span data-pill="" style="display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:.95rem;color:#fff">
+          <span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:var(--ebis-teal)"></span>IFEMA Madrid · Av. del Partenón, 5</span>
+      </div>
+
+      <!-- CTA -->
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:38px">
+        <button type="button" onClick="{{ scrollToForm }}" style="font-family:var(--font-display);font-weight:700;font-size:1.0625rem;letter-spacing:.01em;color:#fff;background:var(--accent-primary);border:none;border-radius:999px;padding:16px 34px;cursor:pointer;box-shadow:0 10px 30px rgba(50,152,179,.4);transition:transform .13s,background .22s,box-shadow .22s" style-hover="background:var(--ebis-teal-600);transform:translateY(-2px);box-shadow:0 14px 38px rgba(50,152,179,.5)">Inscríbete gratis →</button>
+        <span style="font-family:var(--font-mono);font-size:.875rem;color:var(--ebis-mint)">Gratis · plazas limitadas a 60</span>
+      </div>
+
+      <!-- stats -->
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,6vw,72px);margin-top:clamp(48px,7vw,72px);padding-top:clamp(32px,5vw,44px);border-top:1px solid rgba(255,255,255,.14)">
+        <x-import component-from-global-scope="EBISDesignSystem_dfe407.Stat" value="24h" label="construyendo sin parar" on-dark="{{ true }}" accent="mint" hint-size="auto,80px"></x-import>
+        <x-import component-from-global-scope="EBISDesignSystem_dfe407.Stat" value="60" label="plazas presenciales" on-dark="{{ true }}" accent="teal" hint-size="auto,80px"></x-import>
+        <x-import component-from-global-scope="EBISDesignSystem_dfe407.Stat" value="Gratis" label="inscripción para participar" on-dark="{{ true }}" accent="mint" hint-size="auto,80px"></x-import>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 2 · QUÉ ES ===== -->
+  <section style="background:var(--ebis-paper)">
+    <div style="max-width:1160px;margin:0 auto;padding:clamp(64px,9vw,110px) clamp(18px,5vw,40px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,80px);align-items:start" data-grid="quees">
+
+      <div data-reveal="">
+        <x-import component-from-global-scope="EBISDesignSystem_dfe407.Eyebrow" hint-size="auto,20px">Qué es HackIA Madrid</x-import>
+        <h2 data-fs="quees" style="margin:18px 0 0;font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--ebis-navy);font-size:clamp(1.9rem,3.6vw,2.6rem);max-width:20ch">Ven con ganas de construir. Del resto nos encargamos nosotros.</h2>
+        <p style="margin:24px 0 0;font-size:1.0625rem;line-height:1.65;color:var(--text-body);max-width:52ch">HackIA Madrid es un hackathon presencial dedicado a la inteligencia artificial. Durante una jornada intensiva reunimos a desarrolladores, estudiantes, diseñadores y curiosos de la IA para formar equipos, prototipar y presentar un proyecto funcional ante el resto de participantes.</p>
+        <p style="margin:18px 0 0;font-size:1.0625rem;line-height:1.65;color:var(--text-body);max-width:52ch">No necesitas ser experto: necesitas ganas de construir. Pondremos a tu disposición espacio, conexión, café y mentores para que lo único de lo que te preocupes sea de crear. Vengas solo o con equipo, aquí encontrarás con quién hacerlo.</p>
+      </div>
+
+      <div data-reveal="" data-card="" style="background:#fff;border:1px solid var(--border-subtle);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden">
+        <div style="height:5px;background:var(--grad-teal)"></div>
+        <div style="padding:clamp(26px,4vw,38px)">
+          <p style="margin:0 0 22px;font-family:var(--font-display);font-weight:700;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-accent)">Lo que ponemos nosotros</p>
+          <x-import component-from-global-scope="EBISDesignSystem_dfe407.Checklist" items="{{ servicios }}" columns="{{ 1 }}" hint-size="100%,260px"></x-import>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 3 · FORMULARIO ===== -->
+  <section id="inscripcion" style="position:relative;background:var(--grad-navy);overflow:hidden">
+    <div aria-hidden="true" data-glow="primary" style="position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:680px;height:420px;background:radial-gradient(ellipse,rgba(50,152,179,.3) 0%,rgba(50,152,179,0) 70%);pointer-events:none"></div>
+    <div style="position:relative;max-width:720px;margin:0 auto;padding:clamp(60px,8vw,96px) clamp(18px,5vw,40px)" data-reveal="">
+
+      <div style="text-align:center">
+        <div style="display:inline-flex">
+          <x-import component-from-global-scope="EBISDesignSystem_dfe407.Eyebrow" on-dark="{{ true }}" hint-size="auto,20px">Reserva tu plaza</x-import>
+        </div>
+        <h2 data-fs="formh2" style="margin:18px 0 0;font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;line-height:1.08;color:#fff;font-size:clamp(2rem,4.4vw,3rem)">Reserva tu plaza</h2>
+        <p style="margin:16px auto 0;max-width:46ch;font-size:1.0625rem;line-height:1.55;color:var(--text-on-dark-muted)">Las plazas son limitadas a 60 participantes. Completa el formulario y te confirmamos por email.</p>
+      </div>
+
+      <div data-card="" style="margin-top:clamp(34px,5vw,48px);background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden">
+        <div style="height:6px;background:var(--grad-teal)"></div>
+
+        <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submit }}" novalidate="true" style="padding:clamp(26px,4.5vw,44px);display:flex;flex-direction:column;gap:20px">
+
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label for="f-nombre" style="font-family:var(--font-display);font-weight:600;font-size:.875rem;color:var(--ebis-navy)">Nombre completo</label>
+            <input id="f-nombre" name="nombre" type="text" value="{{ nombre }}" onInput="{{ handleChange }}" autocomplete="name" placeholder="Tu nombre y apellidos" style="font-family:var(--font-body);font-size:1rem;color:var(--ebis-navy);padding:13px 15px;border:1.5px solid var(--border-strong);border-radius:11px;outline:none;transition:border-color .15s,box-shadow .15s" style-focus="border-color:var(--ebis-teal);box-shadow:0 0 0 3px rgba(50,152,179,.25)">
+            <sc-if value="{{ errNombre }}"><span style="font-size:.8125rem;color:var(--status-danger)">{{ errNombre }}</span></sc-if>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label for="f-email" style="font-family:var(--font-display);font-weight:600;font-size:.875rem;color:var(--ebis-navy)">Email</label>
+            <input id="f-email" name="email" type="email" value="{{ email }}" onInput="{{ handleChange }}" autocomplete="email" placeholder="tucorreo@ejemplo.com" style="font-family:var(--font-body);font-size:1rem;color:var(--ebis-navy);padding:13px 15px;border:1.5px solid var(--border-strong);border-radius:11px;outline:none;transition:border-color .15s,box-shadow .15s" style-focus="border-color:var(--ebis-teal);box-shadow:0 0 0 3px rgba(50,152,179,.25)">
+            <sc-if value="{{ errEmail }}"><span style="font-size:.8125rem;color:var(--status-danger)">{{ errEmail }}</span></sc-if>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" data-grid="form2">
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label for="f-perfil" style="font-family:var(--font-display);font-weight:600;font-size:.875rem;color:var(--ebis-navy)">Tu perfil</label>
+              <select id="f-perfil" name="perfil" value="{{ perfil }}" onChange="{{ handleChange }}" required="true" style="font-family:var(--font-body);font-size:1rem;color:var(--ebis-navy);padding:13px 15px;border:1.5px solid var(--border-strong);border-radius:11px;outline:none;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s" style-focus="border-color:var(--ebis-teal);box-shadow:0 0 0 3px rgba(50,152,179,.25)">
+                <option value="" disabled="true">Selecciona…</option>
+                <option value="dev">Desarrollo</option>
+                <option value="diseno">Diseño</option>
+                <option value="negocio">Negocio</option>
+                <option value="estudiante">Estudiante</option>
+                <option value="otro">Otro</option>
+              </select>
+              <sc-if value="{{ errPerfil }}"><span style="font-size:.8125rem;color:var(--status-danger)">{{ errPerfil }}</span></sc-if>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <label for="f-nivel" style="font-family:var(--font-display);font-weight:600;font-size:.875rem;color:var(--ebis-navy)">Nivel con IA</label>
+              <select id="f-nivel" name="nivel" value="{{ nivel }}" onChange="{{ handleChange }}" required="true" style="font-family:var(--font-body);font-size:1rem;color:var(--ebis-navy);padding:13px 15px;border:1.5px solid var(--border-strong);border-radius:11px;outline:none;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s" style-focus="border-color:var(--ebis-teal);box-shadow:0 0 0 3px rgba(50,152,179,.25)">
+                <option value="" disabled="true">Selecciona…</option>
+                <option value="principiante">Principiante</option>
+                <option value="intermedio">Intermedio</option>
+                <option value="avanzado">Avanzado</option>
+              </select>
+              <sc-if value="{{ errNivel }}"><span style="font-size:.8125rem;color:var(--status-danger)">{{ errNivel }}</span></sc-if>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <label for="f-equipo" style="font-family:var(--font-display);font-weight:600;font-size:.875rem;color:var(--ebis-navy)">¿Vienes con equipo o buscas uno?</label>
+            <select id="f-equipo" name="equipo" value="{{ equipo }}" onChange="{{ handleChange }}" required="true" style="font-family:var(--font-body);font-size:1rem;color:var(--ebis-navy);padding:13px 15px;border:1.5px solid var(--border-strong);border-radius:11px;outline:none;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s" style-focus="border-color:var(--ebis-teal);box-shadow:0 0 0 3px rgba(50,152,179,.25)">
+              <option value="" disabled="true">Selecciona…</option>
+              <option value="con-equipo">Vengo con mi equipo</option>
+              <option value="busco-equipo">Busco equipo en el evento</option>
+              <option value="indiferente">Aún no lo sé</option>
+            </select>
+            <sc-if value="{{ errEquipo }}"><span style="font-size:.8125rem;color:var(--status-danger)">{{ errEquipo }}</span></sc-if>
+          </div>
+
+          <button type="submit" style="margin-top:8px;font-family:var(--font-display);font-weight:700;font-size:1.0625rem;letter-spacing:.01em;color:#fff;background:var(--accent-primary);border:none;border-radius:999px;padding:16px 30px;cursor:pointer;box-shadow:var(--shadow-md);transition:transform .13s,background .22s" style-hover="background:var(--ebis-teal-600);transform:translateY(-2px)">Quiero participar</button>
+          <p style="margin:0;text-align:center;font-size:.8125rem;color:var(--text-muted)">Al enviar aceptas que te contactemos sobre HackIA Madrid. Sin spam.</p>
+        </form>
+        </sc-if>
+
+        <sc-if value="{{ submitted }}">
+          <div style="padding:clamp(40px,6vw,64px) clamp(26px,4.5vw,44px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px">
+            <div style="width:72px;height:72px;border-radius:50%;background:var(--ebis-mint-100);color:var(--ebis-teal-600);display:grid;place-items:center;font-size:2rem;font-weight:800">✓</div>
+            <h3 style="margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--ebis-navy)">¡Listo! Hemos recibido tu inscripción</h3>
+            <p style="margin:0;max-width:42ch;font-size:1.0625rem;line-height:1.55;color:var(--text-body)">Te enviaremos los detalles a tu correo. Nos vemos en HackIA Madrid 🚀</p>
+            <button type="button" onClick="{{ resetForm }}" style="margin-top:6px;font-family:var(--font-display);font-weight:700;font-size:.9rem;color:var(--ebis-teal);background:transparent;border:none;cursor:pointer">Inscribir a otra persona</button>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4 · FOOTER ===== -->
+  <footer style="background:var(--ebis-navy-deep);color:var(--text-on-dark-muted)">
+    <div style="max-width:1160px;margin:0 auto;padding:clamp(48px,6vw,72px) clamp(18px,5vw,40px);display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:18px;max-width:30ch">
+        <p style="margin:0;font-size:.95rem;line-height:1.6">HackIA Madrid · Viernes 25 de septiembre de 2026 · IFEMA Madrid.<br>Organiza: EBIS Business Techschool.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:.95rem">
+        <span style="font-family:var(--font-display);font-weight:700;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ebis-mint);margin-bottom:4px">Contacto</span>
+        <a href="mailto:hackia@ebiseducation.com" style="color:#fff;text-decoration:none">info@ebiseducation.com</a>
+        <a href="https://www.ebiseducation.com" target="_blank" rel="noopener" style="color:var(--text-on-dark-muted);text-decoration:none">ebiseducation.com</a>
+        <div style="display:flex;gap:16px;margin-top:6px">
+          <a href="https://www.linkedin.com/company/ebiseducation" target="_blank" rel="noopener" style="color:var(--text-on-dark-muted);text-decoration:none">LinkedIn</a>
+          <a href="https://www.instagram.com/ebiseducation" target="_blank" rel="noopener" style="color:var(--text-on-dark-muted);text-decoration:none">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.1)">
+      <div style="max-width:1160px;margin:0 auto;padding:18px clamp(18px,5vw,40px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.8125rem;font-family:var(--font-mono);color:var(--ebis-ink-40)">
+        <span>© 2026 HackIA Madrid</span>
+        <span>Construido con IA, en una jornada.</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;dispositivo&quot;: {
+    &quot;editor&quot;: &quot;enum&quot;,
+    &quot;tsType&quot;: &quot;string&quot;,
+    &quot;section&quot;: &quot;Vista previa&quot;,
+    &quot;default&quot;: &quot;Escritorio&quot;,
+    &quot;options&quot;: [&quot;Escritorio&quot;, &quot;Tablet&quot;, &quot;Móvil&quot;]
+  },
+  &quot;accent&quot;: {
+    &quot;editor&quot;: &quot;color&quot;,
+    &quot;tsType&quot;: &quot;string[]&quot;,
+    &quot;section&quot;: &quot;Estilo&quot;,
+    &quot;default&quot;: [&quot;#3298B3&quot;, &quot;#6ACBB8&quot;],
+    &quot;options&quot;: [
+      [&quot;#3298B3&quot;, &quot;#6ACBB8&quot;],
+      [&quot;#11B0C4&quot;, &quot;#5BE0CE&quot;],
+      [&quot;#1FA98C&quot;, &quot;#7FE0B8&quot;],
+      [&quot;#2A6FB0&quot;, &quot;#56C6D6&quot;]
+    ]
+  },
+  &quot;ambiente&quot;: {
+    &quot;editor&quot;: &quot;enum&quot;,
+    &quot;tsType&quot;: &quot;string&quot;,
+    &quot;section&quot;: &quot;Estilo&quot;,
+    &quot;default&quot;: &quot;Glow suave&quot;,
+    &quot;options&quot;: [&quot;Glow suave&quot;, &quot;Aurora intensa&quot;, &quot;Rejilla tech&quot;]
+  },
+  &quot;forma&quot;: {
+    &quot;editor&quot;: &quot;enum&quot;,
+    &quot;tsType&quot;: &quot;string&quot;,
+    &quot;section&quot;: &quot;Estilo&quot;,
+    &quot;default&quot;: &quot;Redondeada&quot;,
+    &quot;options&quot;: [&quot;Redondeada&quot;, &quot;Editorial recta&quot;, &quot;Burbuja&quot;]
+  }
+}">
+class Component extends DCLogic {
+  state = {
+    nombre: "", email: "", perfil: "", nivel: "", equipo: "",
+    errors: {}, submitted: false,
+  };
+
+  handleChange = (e) => {
+    const { name, value } = e.target;
+    this.setState((s) => {
+      const errors = { ...s.errors };
+      delete errors[name];
+      return { [name]: value, errors };
+    });
+  };
+
+  validate() {
+    const errors = {};
+    const { nombre, email, perfil, nivel, equipo } = this.state;
+    if (!nombre || nombre.trim().length < 2) errors.nombre = "Dinos cómo te llamas.";
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      errors.email = "Introduce un email válido.";
+    if (!perfil) errors.perfil = "Elige tu perfil.";
+    if (!nivel) errors.nivel = "Indica tu nivel.";
+    if (!equipo) errors.equipo = "Cuéntanos sobre tu equipo.";
+    return errors;
+  }
+
+  submit = (e) => {
+    e.preventDefault();
+    const errors = this.validate();
+    if (Object.keys(errors).length) {
+      this.setState({ errors });
+      const first = ["nombre", "email", "perfil", "nivel", "equipo"].find((k) => errors[k]);
+      const el = document.getElementById("f-" + first);
+      if (el) el.focus();
+      return;
+    }
+    this.setState({ submitted: true });
+  };
+
+  resetForm = () => {
+    this.setState({ nombre: "", email: "", perfil: "", nivel: "", equipo: "", errors: {}, submitted: false });
+  };
+
+  // ---- Expressive theming (props) ----
+  hexToRgb(hex) {
+    const m = String(hex).replace("#", "");
+    const n = m.length === 3 ? m.split("").map((c) => c + c).join("") : m;
+    return { r: parseInt(n.slice(0, 2), 16), g: parseInt(n.slice(2, 4), 16), b: parseInt(n.slice(4, 6), 16) };
+  }
+  rgba(hex, a) { const { r, g, b } = this.hexToRgb(hex); return `rgba(${r},${g},${b},${a})`; }
+  shade(hex, amt) {
+    // amt > 0 → toward white, amt < 0 → toward black
+    const { r, g, b } = this.hexToRgb(hex);
+    const t = amt < 0 ? 0 : 255, p = Math.abs(amt);
+    const mix = (c) => Math.round(c + (t - c) * p);
+    return `rgb(${mix(r)},${mix(g)},${mix(b)})`;
+  }
+
+  applyTheme() {
+    const root = document.getElementById("hk-root");
+    if (!root) return;
+    const acc = Array.isArray(this.props.accent) && this.props.accent.length >= 2
+      ? this.props.accent : ["#3298B3", "#6ACBB8"];
+    const [primary, secondary] = acc;
+
+    root.style.setProperty("--accent-primary", primary);
+    root.style.setProperty("--ebis-teal", primary);
+    root.style.setProperty("--ebis-teal-600", this.shade(primary, -0.18));
+    root.style.setProperty("--ebis-mint", secondary);
+    root.style.setProperty("--text-accent", primary);
+    root.style.setProperty("--ebis-teal-100", this.shade(primary, 0.84));
+    root.style.setProperty("--ebis-mint-100", this.shade(secondary, 0.86));
+    root.style.setProperty("--grad-teal", `linear-gradient(120deg, ${primary} 0%, ${secondary} 100%)`);
+
+    const amb = this.props.ambiente || "Glow suave";
+    const cfg = ({
+      "Glow suave": { alpha: 0.42, scale: 1, grid: false },
+      "Aurora intensa": { alpha: 0.6, scale: 1.5, grid: false },
+      "Rejilla tech": { alpha: 0.16, scale: 1, grid: true },
+    })[amb] || { alpha: 0.42, scale: 1, grid: false };
+
+    root.querySelectorAll("[data-glow]").forEach((el) => {
+      if (el.dataset.baseTransform === undefined) el.dataset.baseTransform = el.style.transform || "";
+      const col = el.getAttribute("data-glow") === "secondary" ? secondary : primary;
+      el.style.background = `radial-gradient(circle, ${this.rgba(col, cfg.alpha)} 0%, ${this.rgba(col, 0)} 70%)`;
+      el.style.transform = `${el.dataset.baseTransform} scale(${cfg.scale})`.trim();
+    });
+
+    ["hero", "inscripcion"].forEach((id) => {
+      const sec = document.getElementById(id);
+      if (!sec) return;
+      let g = sec.querySelector(":scope > [data-gridfx]");
+      if (!g) {
+        g = document.createElement("div");
+        g.setAttribute("data-gridfx", "");
+        g.setAttribute("aria-hidden", "true");
+        g.style.cssText = "position:absolute;inset:0;pointer-events:none;z-index:0";
+        sec.insertBefore(g, sec.firstChild);
+      }
+      const line = this.rgba(secondary, 0.16);
+      g.style.backgroundImage = `linear-gradient(${line} 1px, transparent 1px), linear-gradient(90deg, ${line} 1px, transparent 1px)`;
+      g.style.backgroundSize = "46px 46px";
+      g.style.maskImage = g.style.webkitMaskImage = "radial-gradient(ellipse 75% 85% at 50% 30%, #000 28%, transparent 80%)";
+      g.style.display = cfg.grid ? "block" : "none";
+    });
+
+    const forma = this.props.forma || "Redondeada";
+    const r = ({
+      "Redondeada": { card: 18, field: 11, pill: 999 },
+      "Editorial recta": { card: 4, field: 7, pill: 8 },
+      "Burbuja": { card: 28, field: 16, pill: 999 },
+    })[forma] || { card: 18, field: 11, pill: 999 };
+    root.querySelectorAll("[data-card]").forEach((c) => { c.style.borderRadius = r.card + "px"; });
+    root.querySelectorAll("#inscripcion input, #inscripcion select").forEach((f) => { f.style.borderRadius = r.field + "px"; });
+    root.querySelectorAll("button").forEach((b) => { b.style.borderRadius = r.pill + "px"; });
+    root.querySelectorAll("[data-pill]").forEach((p) => { p.style.borderRadius = r.pill + "px"; });
+  }
+
+  // ---- Device preview (Escritorio / Tablet / Móvil) ----
+  applyDevice() {
+    const root = document.getElementById("hk-root");
+    if (!root) return;
+    const dev = this.props.dispositivo || "Escritorio";
+    const cfg = ({
+      "Tablet": { w: 834, fs: { h1: 58, herosub: 19, quees: 34, formh2: 40 } },
+      "Móvil":  { w: 390, fs: { h1: 34, herosub: 16, quees: 24, formh2: 26 } },
+    })[dev];
+
+    root.style.transition = "max-width .3s cubic-bezier(.4,0,.2,1)";
+    if (cfg) {
+      this._simWidth = cfg.w;
+      root.style.maxWidth = cfg.w + "px";
+      root.style.margin = "clamp(20px,4vw,52px) auto";
+      root.style.boxShadow = "0 24px 70px rgba(1,65,91,.28)";
+      root.style.borderLeft = "1px solid rgba(1,65,91,.14)";
+      root.style.borderRight = "1px solid rgba(1,65,91,.14)";
+      document.body.style.background = "#C9D7DB";
+      Object.entries(cfg.fs).forEach(([k, v]) => {
+        const el = root.querySelector('[data-fs="' + k + '"]');
+        if (el) el.style.fontSize = v + "px";
+      });
+    } else {
+      this._simWidth = null;
+      root.style.maxWidth = "";
+      root.style.margin = "";
+      root.style.boxShadow = "";
+      root.style.borderLeft = "";
+      root.style.borderRight = "";
+      document.body.style.background = "";
+      ["h1", "herosub", "quees", "formh2"].forEach((k) => {
+        const el = root.querySelector('[data-fs="' + k + '"]');
+        if (el) el.style.fontSize = "";
+      });
+    }
+    if (this._applyResponsive) this._applyResponsive();
+  }
+
+  scrollToForm = () => {
+    const el = document.getElementById("inscripcion");
+    if (!el) return;
+    const root = document.getElementById("hk-root");
+    // In device-preview mode the framed root is the scroll container.
+    if (root && root.style.overflow === "hidden" && root.scrollHeight > root.clientHeight + 2) {
+      root.scrollTo({ top: el.offsetTop - 8, behavior: "smooth" });
+    } else {
+      const top = el.getBoundingClientRect().top + window.scrollY - 8;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
+  componentDidMount() {
+    // responsive tweaks that inline media queries can't express
+    const apply = () => {
+      const w = this._simWidth || window.innerWidth;
+      document.querySelectorAll('[data-grid="quees"]').forEach((g) => {
+        g.style.gridTemplateColumns = w < 860 ? "minmax(0,1fr)" : "minmax(0,1.1fr) minmax(0,.9fr)";
+      });
+      document.querySelectorAll('[data-grid="form2"]').forEach((g) => {
+        g.style.gridTemplateColumns = w < 560 ? "1fr" : "1fr 1fr";
+      });
+      document.querySelectorAll("[data-wide]").forEach((el) => {
+        el.style.display = w < 720 ? "none" : "block";
+      });
+    };
+    this._applyResponsive = apply;
+    this._onResize = apply;
+    window.addEventListener("resize", apply);
+    this.applyDevice();
+    apply();
+
+    // scroll reveal — hide via JS so no-JS keeps content visible
+    const items = Array.from(document.querySelectorAll("[data-reveal]"));
+    if ("IntersectionObserver" in window) {
+      items.forEach((el) => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(26px)";
+        el.style.transition = "opacity .55s cubic-bezier(.16,1,.3,1), transform .55s cubic-bezier(.16,1,.3,1)";
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.style.opacity = "1";
+            en.target.style.transform = "none";
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach((el) => io.observe(el));
+    }
+
+    this.applyTheme();
+  }
+
+  componentDidUpdate() {
+    this.applyDevice();
+    this.applyTheme();
+  }
+
+  componentWillUnmount() {
+    if (this._onResize) window.removeEventListener("resize", this._onResize);
+  }
+
+  renderVals() {
+    const e = this.state.errors;
+    return {
+      nombre: this.state.nombre,
+      email: this.state.email,
+      perfil: this.state.perfil,
+      nivel: this.state.nivel,
+      equipo: this.state.equipo,
+      errNombre: e.nombre || "",
+      errEmail: e.email || "",
+      errPerfil: e.perfil || "",
+      errNivel: e.nivel || "",
+      errEquipo: e.equipo || "",
+      handleChange: this.handleChange,
+      submit: this.submit,
+      resetForm: this.resetForm,
+      scrollToForm: this.scrollToForm,
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      servicios: [
+        "Espacio de trabajo y conexión de alta velocidad durante toda la jornada",
+        "Café, snacks y comida para no parar de construir",
+        "Mentores que te ayudan a desbloquear y dar forma a tu proyecto",
+        "Equipos de hasta 4 personas — ven solo o con quien quieras",
+        "Demo final: presenta tu proyecto funcional ante el resto",
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
