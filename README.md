@@ -1,25 +1,67 @@
-# CODING AGENTS: READ THIS FIRST
+# HackIA Madrid — Landing
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+Single-page landing to capture registrations for **HackIA Madrid**, an in-person
+AI hackathon (Fri 25 Sep 2026, IFEMA Madrid — free, 60 seats). Built with
+**Next.js (App Router) + React + TypeScript**, implementing the EBIS-branded
+design exported from Claude Design.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+The single conversion goal is registration, so the CTA is always reachable
+(sticky header + hero + form). The registration form validates on the client and
+shows a confirmation message — no data is sent anywhere.
 
-## What you should do — IMPORTANT
+## Stack
 
-**Read the chat transcripts first.** There are 1 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+- Next.js 14 (App Router), React 18, TypeScript
+- `next/font/google` for Montserrat (display), Work Sans (body) and JetBrains
+  Mono (mono) — the free substitutes for EBIS's brand fonts
+- No CSS framework: the EBIS design system lives as CSS custom properties in
+  `app/globals.css`, consumed via inline styles and a few utility classes
 
-**Read `project/HackIA Madrid Landing.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+## Getting started
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+```bash
+npm install
+npm run dev      # http://localhost:3000
+```
 
-## About the design files
+```bash
+npm run build && npm run start   # production build
+```
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+## Structure
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+```
+app/
+  layout.tsx          # fonts, metadata, <html lang="es">
+  globals.css         # EBIS design tokens + base / responsive / CTA / field styles
+  page.tsx            # composes the four sections
+components/
+  StickyHeader.tsx    # sticky CTA bar (logo + always-visible "Inscríbete")
+  Hero.tsx            # 1 · hero (dark navy, glows, headline, pills, stats)
+  QueEs.tsx           # 2 · "Qué es HackIA Madrid" + services checklist card
+  InscripcionForm.tsx # 3 · registration form (client validation + confirmation)
+  Footer.tsx          # 4 · footer
+  Eyebrow / Stat / Checklist  # ported EBIS design-system primitives
+  ScrollReveal.tsx    # IntersectionObserver reveal for [data-reveal] elements
+public/
+  ebis-logo.png       # EBIS Business Techschool wordmark
+```
 
-## Bundle contents
+## Sections (in order)
 
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `HackIA Madrid Landing Page` project files (HTML prototypes, assets, components)
+1. **Hero** — headline "Construye con IA en 24 horas", date/place pills, primary
+   CTA that scrolls to the form, and 24h / 60 / Gratis stats.
+2. **Qué es HackIA Madrid** — what the event is, plus a "Lo que ponemos nosotros"
+   checklist card.
+3. **Reserva tu plaza** — form (nombre, email, perfil, nivel, equipo) with
+   required-field + email validation and a success confirmation.
+4. **Footer** — event line, contact, socials, copyright.
+
+## Notes
+
+- **Design tweaks omitted by design.** The Claude Design transcript shows
+  exploratory controls (Accent / Ambiente / Forma / device preview). Those are
+  design-tool scaffolding, not part of the shipped page — the polished default
+  look is implemented here.
+- Original design bundle is preserved under `project/` and `chats/`; see
+  `DESIGN_HANDOFF.md`.

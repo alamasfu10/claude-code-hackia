@@ -1,0 +1,267 @@
+/* ============================================================================
+   EBIS Design System — global tokens
+   Source of truth: PowerPoint theme palette of the official EBIS decks
+   (navy 01415B, teal 3298B3, mint 6ACBB8) + ebiseducation.com.
+   Fonts (Montserrat / Work Sans / JetBrains Mono) are wired via next/font in
+   app/layout.tsx, which sets the --font-* CSS variables consumed below.
+   ========================================================================== */
+:root {
+  /* ---- Brand core ---- */
+  --ebis-navy: #01415B;        /* primary brand / dark surfaces, wordmark */
+  --ebis-navy-deep: #012E41;   /* deeper navy for gradients / depth */
+  --ebis-teal: #3298B3;        /* primary accent (logo square) */
+  --ebis-mint: #6ACBB8;        /* secondary accent / highlights */
+  --ebis-mist: #D3DFE1;        /* cool light gray */
+  --ebis-paper: #F4F8F9;       /* off-white page background */
+  --ebis-white: #FFFFFF;
+
+  /* ---- Tints & shades ---- */
+  --ebis-navy-700: #023A52;
+  --ebis-teal-600: #2A829A;
+  --ebis-teal-100: #DCEEF3;
+  --ebis-mint-100: #E2F5F0;
+  --ebis-ink-60: #4A6675;      /* muted navy-gray text */
+  --ebis-ink-40: #7E96A2;
+
+  /* ---- Semantic: surfaces ---- */
+  --surface-page: var(--ebis-paper);
+  --surface-card: var(--ebis-white);
+  --surface-dark: var(--ebis-navy);
+  --surface-dark-2: var(--ebis-navy-deep);
+  --surface-muted: var(--ebis-mist);
+  --surface-accent-soft: var(--ebis-teal-100);
+
+  /* ---- Semantic: text ---- */
+  --text-strong: var(--ebis-navy);
+  --text-body: #233B47;
+  --text-muted: var(--ebis-ink-60);
+  --text-on-dark: var(--ebis-white);
+  --text-on-dark-muted: #A9C4CE;
+  --text-accent: var(--ebis-teal);
+
+  /* ---- Semantic: lines & accents ---- */
+  --border-subtle: #E2E9EB;
+  --border-strong: var(--ebis-mist);
+  --accent-primary: var(--ebis-teal);
+  --accent-secondary: var(--ebis-mint);
+  --focus-ring: #3298B3;
+
+  /* ---- Status ---- */
+  --status-success: #2FA98C;
+  --status-warning: #E0A23B;
+  --status-danger: #D2553F;
+
+  /* ---- Signature gradients ---- */
+  --grad-navy: linear-gradient(135deg, #023A52 0%, #01415B 55%, #012E41 100%);
+  --grad-teal: linear-gradient(120deg, #3298B3 0%, #6ACBB8 100%);
+
+  /* ---- Typography ---- */
+  --font-display: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-worksans), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  --fs-eyebrow: 0.8125rem;
+  --tracking-eyebrow: 0.14em;
+  --tracking-tight: -0.02em;
+
+  /* ---- Radii ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows ---- */
+  --shadow-xs: 0 1px 2px rgba(1, 65, 91, 0.06);
+  --shadow-sm: 0 2px 8px rgba(1, 65, 91, 0.08);
+  --shadow-md: 0 8px 24px rgba(1, 65, 91, 0.10);
+  --shadow-lg: 0 18px 48px rgba(1, 65, 91, 0.16);
+  --shadow-card: 0 6px 20px rgba(1, 65, 91, 0.09);
+
+  --ring-focus: 0 0 0 3px rgba(50, 152, 179, 0.35);
+  --border-hairline: 1px solid var(--border-subtle);
+
+  /* ---- Motion — EBIS: brisk, confident, no bounce ---- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 130ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ebis-paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  color: var(--text-body);
+}
+
+input::placeholder {
+  color: #9db2bc;
+}
+
+/* Selects render their placeholder option muted until a real value is chosen. */
+select[data-empty="true"] {
+  color: #9db2bc;
+}
+
+/* ---- CTAs. The prototype expressed hover with inline `style-hover`; real CSS
+   uses :hover. Base look matches the prototype's inline styles per variant. ---- */
+.hk-cta {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.13s var(--ease-standard), background 0.22s,
+    box-shadow 0.22s;
+}
+.hk-cta:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+/* Header CTA — compact pill */
+.hk-cta--header {
+  font-size: 0.9rem;
+  padding: 11px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.hk-cta--header:hover {
+  background: var(--ebis-teal-600);
+  transform: translateY(-1px);
+}
+
+/* Hero CTA — large, glowing */
+.hk-cta--hero {
+  font-size: 1.0625rem;
+  padding: 16px 34px;
+  box-shadow: 0 10px 30px rgba(50, 152, 179, 0.4);
+}
+.hk-cta--hero:hover {
+  background: var(--ebis-teal-600);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 38px rgba(50, 152, 179, 0.5);
+}
+
+/* Form submit CTA */
+.hk-cta--submit {
+  margin-top: 8px;
+  font-size: 1.0625rem;
+  padding: 16px 30px;
+  box-shadow: var(--shadow-md);
+}
+.hk-cta--submit:hover {
+  background: var(--ebis-teal-600);
+  transform: translateY(-2px);
+}
+
+/* ---- Form fields ---- */
+.hk-field {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ebis-navy);
+  padding: 13px 15px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 11px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+.hk-field:focus {
+  border-color: var(--ebis-teal);
+  box-shadow: 0 0 0 3px rgba(50, 152, 179, 0.25);
+}
+select.hk-field {
+  background: #fff;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%234A6675' stroke-width='1.6' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  padding-right: 38px;
+}
+
+/* ---- Scroll-reveal: hidden by default, revealed once in view. The `no-js`
+   class on <html> is removed on mount so content stays visible without JS. ---- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+.no-js [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Responsive layout. The prototype toggled these grids via inline JS
+   (inline styles can't hold media queries); here they're plain CSS at the same
+   breakpoints. ---- */
+.quees-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .quees-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.form2-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 560px) {
+  .form2-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.header-date {
+  display: none;
+}
+@media (min-width: 720px) {
+  .header-date {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
